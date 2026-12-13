@@ -1,0 +1,16 @@
+# Ortam ve gizli bilgiler
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Araçlar
+*.tmp
+.vercel/
+
+# Teslim paketi ve ders dokümanı (depoya dahil edilmez)
+MINI_OTEL_TESLIM.zip
+Python Proje 2026_2027.pdf

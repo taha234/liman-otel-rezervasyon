@@ -1,0 +1,74 @@
+[
+  {
+    "number": 101,
+    "kind": "Tek Kişilik",
+    "capacity": 1,
+    "price": 1250
+  },
+  {
+    "number": 102,
+    "kind": "Tek Kişilik",
+    "capacity": 1,
+    "price": 1250
+  },
+  {
+    "number": 103,
+    "kind": "Tek Kişilik",
+    "capacity": 1,
+    "price": 1250
+  },
+  {
+    "number": 201,
+    "kind": "Çift Kişilik",
+    "capacity": 2,
+    "price": 1850
+  },
+  {
+    "number": 202,
+    "kind": "Çift Kişilik",
+    "capacity": 2,
+    "price": 1850
+  },
+  {
+    "number": 203,
+    "kind": "Çift Kişilik",
+    "capacity": 2,
+    "price": 1850
+  },
+  {
+    "number": 301,
+    "kind": "Aile",
+    "capacity": 4,
+    "price": 2650
+  },
+  {
+    "number": 302,
+    "kind": "Aile",
+    "capacity": 4,
+    "price": 2650
+  },
+  {
+    "number": 303,
+    "kind": "Aile",
+    "capacity": 4,
+    "price": 2650
+  },
+  {
+    "number": 401,
+    "kind": "Suit",
+    "capacity": 3,
+    "price": 3900
+  },
+  {
+    "number": 402,
+    "kind": "Suit",
+    "capacity": 3,
+    "price": 3900
+  },
+  {
+    "number": 403,
+    "kind": "Suit",
+    "capacity": 3,
+    "price": 3900
+  }
+]

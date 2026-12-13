@@ -1,0 +1,9 @@
+.env
+data
+assets
+*.docx
+*.md
+*.pdf
+*.zip
+venv
+.venv
