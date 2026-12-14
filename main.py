@@ -1,17 +1,32 @@
+# SUNUM: webbrowser -> Python'un hazir kutuphanesi. Program acilinca
+# SUNUM: web sitesini (http://127.0.0.1:5000) varsayilan tarayicida acmak icin kullanilir.
 import webbrowser
+
+# SUNUM: Path -> Dosya ve klasor yollariyla calismayi kolaylastirir.
+# SUNUM: Projenin klasorunu bulup data/ klasorundeki JSON dosyalarina ulasmak icin kullanilir.
 from pathlib import Path
+
+# ** SUNUM (ONEMLI) ** Thread -> Is parcacigi. Web sunucusunu arka planda calistirir;
+# SUNUM: boylece Tkinter penceresi ve web sitesi ayni anda calisir, pencere donmaz.
 from threading import Thread
+
+# SUNUM: messagebox -> Tkinter'in hazir uyari pencereleri.
+# SUNUM: Veri dosyasi bozuksa veya 5000 portu doluysa kullaniciya hata/uyari gostermek icin.
 from tkinter import messagebox
 
+# SUNUM: make_server -> Flask web uygulamasini calistiran kucuk sunucuyu olusturur.
+# SUNUM: Flask'in app.run() komutu yerine bu kullanildi cunku arka planda (Thread ile) calistirilabiliyor.
 from werkzeug.serving import make_server
+
+# SUNUM: Kendi yazdigimiz masaustu arayuzu modulunden iki sey alinir:
+# SUNUM: HotelWindow -> yonetici panelinin ana penceresi (sinif).
+# SUNUM: url -> web sitesinin adresi; tarayicida acilacak link.
 
 from desktop_gui.app import HotelWindow, url
 
-
 # Programın başlangıç noktası: tek servis nesnesi hem masaüstü hem web arayüzüne verilir.
 def main():
-    try:
-        # .env yoksa örnek dosyadan oluşturulur (sesli giriş anahtarı buraya yazılır).
+    try:        # .env yoksa örnek dosyadan oluşturulur.
         folder = Path(__file__).resolve().parent
         settings = folder / ".env"
         example = folder / ".env.example"
@@ -22,7 +37,7 @@ def main():
             except OSError:
                 pass
         # Web uygulaması ve onun HotelService nesnesi; masaüstü penceresi AYNI nesneyi kullanır.
-        # ** SUNUM (ONEMLI) ** Tek servis, iki arayuz. Web sitesinin kullandigi service nesnesi masaustu penceresine de verilir.
+        # *** Tek servis, iki arayuz. Web sitesinin kullandigi service nesnesi masaustu penceresine de verilir.
         # Iki arayuz ayni veriyi gorur: masaustunde yapilan rezervasyon web'de aninda gorunur.
         from web_app import app, service
         window = HotelWindow(service)
@@ -37,7 +52,7 @@ def main():
         messagebox.showwarning("Web erişimi", "5000 numaralı bağlantı noktası kullanılamıyor.")
     else:
         # Sunucu ayrı iş parçacığında çalışır; Tkinter penceresi donmaz.
-        # ** SUNUM (ONEMLI) ** Sunucu ayri is parcaciginda (Thread) calisir, Tkinter penceresi donmaz.
+        # *** Sunucu ayri is parcaciginda (Thread) calisir, Tkinter penceresi donmaz.
         # daemon=True: pencere kapaninca sunucu da kapanir.
         Thread(target=server.serve_forever, daemon=True).start()
         Thread(target=webbrowser.open, args=(url,), daemon=True).start()

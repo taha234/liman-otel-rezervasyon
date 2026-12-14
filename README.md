@@ -217,7 +217,7 @@ python -m unittest -v
 ├── assets/                 # Ekran görüntüleri ve akış şemaları
 ├── test_hotel.py           # Birim testleri
 ├── PROJE_RAPORU.md/.docx   # Proje raporu
-├── SUNUM.html              # Çevrimdışı sunum
+├── SUNUM.pptx              # Proje sunumu (PowerPoint, 6 slayt)
 └── SUNUM_VE_KOD_ACIKLAMASI.md
 ```
 
@@ -227,7 +227,7 @@ python -m unittest -v
 |---|---|
 | [`PROJE_RAPORU.md`](PROJE_RAPORU.md) | Gereksinim analizi, mimari, akış şemaları, test bulguları ve değerlendirme |
 | [`PROJE_RAPORU.docx`](PROJE_RAPORU.docx) | Raporun görselleri gömülü Word sürümü |
-| [`SUNUM.html`](SUNUM.html) | Tarayıcıda çevrimdışı açılan sunum (← → oklarıyla ilerleyin) |
+| [`SUNUM.pptx`](SUNUM.pptx) | 6 slaytlık PowerPoint sunumu; konuşmacı notlarında kimin ne anlatacağı yazılı |
 | [`SUNUM_VE_KOD_ACIKLAMASI.md`](SUNUM_VE_KOD_ACIKLAMASI.md) | Görev paylaşımı, kaynak satırları ve olası sorular |
 
 ---
