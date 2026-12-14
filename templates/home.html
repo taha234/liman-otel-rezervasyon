@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+
+<section class="hero" style="background-image:linear-gradient(180deg,rgba(28,16,10,.15),rgba(28,16,10,.62)),url('/static/img/hero.jpg')">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">{{ ui.icon('pin') }} Göreme · Kapadokya</p>
+    <h1>Kayaya oyulmuş odalarda,<br>balonlarla uyanın.</h1>
+    <p class="lead">Beş özgün kaya odası, ev yapımı kahvaltı ve vadiye açılan teraslar.</p>
+
+    <form class="search" action="/#odalar">
+      {{ ui.dates(values) }}
+      {{ ui.kinds(values.kind, True) }}
+      <button class="primary">Uygun oda ara</button>
+    </form>
+  </div>
+</section>
+
+<section class="perks wrap">
+  <div><b>5</b><span>özgün kaya odası</span></div>
+  <div><b>Ücretsiz</b><span>serpme köy kahvaltısı</span></div>
+  <div><b>Balon turu</b><span>resepsiyondan ayarlanır</span></div>
+  <div><b>Anında</b><span>rezervasyon onayı</span></div>
+</section>
+
+<section class="wrap block" id="odalar">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Odalarımız</p>
+      {% if searched %}
+        <h2>{{nights}} gece için {{rooms|length}} uygun oda</h2>
+        <p class="muted">{{values.start|tarih}} → {{values.end|tarih}} · {{values.guests}} kişi
+          · <a href="/#odalar">Aramayı temizle</a></p>
+      {% else %}
+        <h2>Her biri kayaya oyulmuş, her biri farklı</h2>
+      {% endif %}
+    </div>
+  </div>
+  <div class="room-grid">
+    {% for r in rooms %}{{ ui.room_card(r, values, nights) }}
+    {% else %}<div class="empty">Bu tarihlerde uygun oda bulunamadı. Farklı tarih veya kişi sayısı deneyin.</div>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap block about" id="otel">
+  <img src="/static/img/vadi.jpg" alt="Kapadokya vadisi ve balonlar" loading="lazy">
+  <div>
+    <p class="eyebrow">Otel</p>
+    <h2>Bin yıllık taşın sıcaklığı</h2>
+    <p class="muted">Liman, Göreme'nin tüf kayalarına oyulmuş eski bir köy evinden dönüştürüldü.
+      Kalın taş duvarlar yazın serin, kışın ılık kalır. Sabahları terasımızdan vadiye
+      süzülen balonları izleyebilirsiniz.</p>
+    <ul class="ticks">
+      <li>{{ ui.icon('check') }} Çıkış günü yeni misafire açılır: kesintisiz planlama</li>
+      <li>{{ ui.icon('check') }} Ücret, onaydan önce gece sayısıyla birlikte gösterilir</li>
+      <li>{{ ui.icon('check') }} Rezervasyon kodunuzla dilediğiniz an sorgulayıp iptal edebilirsiniz</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap block" id="sorgula">
+  <div class="lookup">
+    <div><p class="eyebrow">Rezervasyonum</p><h2>Kodunuzla sorgulayın</h2>
+      <p class="muted">Onayda verilen <b>REZ-2026-0000</b> biçimindeki kodu girin.</p></div>
+    <form action="/query" method="post" class="row">{{ ui.csrf() }}
+      {{ ui.field('code', 'Rezervasyon kodu', '', 'text', 'placeholder="REZ-2026-0001"') }}
+      <button class="primary">Sorgula</button></form>
+  </div>
+</section>
+{% endblock %}

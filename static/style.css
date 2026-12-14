@@ -1,39 +1,209 @@
-*{box-sizing:border-box}
-body{margin:0;background:#eff5f6;color:#142d43;font:15px Arial,sans-serif}
-header{background:#142d43;color:white}
-main,nav{width:min(1160px,94%);margin:auto}
-nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-nav{min-height:74px;padding:12px 0}
-nav span{margin-right:auto;color:#acdcd7}
-nav a{color:white;text-decoration:none}
-.brand{font-weight:bold;font-size:21px}
-main{padding:36px 0}
-section{background:white;padding:24px;border:1px solid #dce6ea;border-radius:15px;margin-bottom:18px}
-small,a{color:#06786e;font-weight:bold}
-small{letter-spacing:2px}
-h1{font: bold clamp(30px,4vw,44px) Georgia;margin:9px 0 24px}
-h2{margin:8px 0 20px;font-size:23px}
-.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}
-.grid>div{min-width:0}
-.row{align-items:end;gap:12px}
-label{display:block;font-size:13px;font-weight:bold;flex:1 1 108px;color:#465f72}
-input,select,button{font:inherit;background:white;color:#142d43;border-radius:8px;border:1px solid #cbd9df;padding:11px;min-height:43px}
-input,select{width:100%;margin-top:7px;font-size:15px;min-width:0}
-button{background:#08796f;color:white;cursor:pointer;font-weight:bold;border:0;padding:10px 17px}
-button:hover{filter:brightness(.88)}
-.soft,.chip{background:#def4ef;color:#06675e}
-svg{vertical-align:middle}
-.danger{background:#ab3444}
-.wide{width:100%;background:#142d43}
-.scroll{overflow:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
-th,td{padding:10px;border-bottom:1px solid #e6edf0}
-th{color:#536d7d;background:#f4f8f9;font-size:13px}
-td button{min-height:32px;padding:6px 14px}
-.row,#mic,.narrow label{margin-bottom:14px}
-section>.row:last-child{margin-bottom:0}
-p{color:#4c6575;line-height:1.5}
-#status{font-size:13px;display:inline-block;margin:0 0 14px 6px}
-.chip{display:inline-block;margin:4px;padding:10px;border-radius:8px}
-.narrow{max-width:540px;margin:45px auto}
-@media(max-width:960px){.grid{display:block}section{padding:16px}nav{gap:10px;font-size:13px}nav span{display:none}.brand{margin-right:auto}.row{flex-wrap:wrap}td,th{padding:7px}}
+/* Liman Kaya Oteli: renkler Kapadokya tüfünden (kum, toprak, kiremit) */
+:root {
+  --bg: #f7f3ef; --surface: #fff; --ink: #211a16; --muted: #75665c; --line: #eadfd6;
+  --accent: #a4532e; --accent-dark: #86421f; --accent-soft: #f6e7de;
+  --ok: #2f6b4f; --ok-soft: #e3f1e9; --off: #9b2c2c; --off-soft: #f8e3e3;
+  --radius: 16px; --shadow: 0 1px 2px rgba(33,26,22,.05), 0 8px 24px rgba(33,26,22,.06);
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif }
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline }
+img { display: block; max-width: 100% }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0 0 10px }
+h1 { font-size: clamp(30px, 4vw, 44px) }
+h2 { font-size: clamp(22px, 2.6vw, 30px) }
+h3 { font-size: 19px; margin-top: 24px }
+p { margin: 0 0 12px }
+.wrap { width: min(1180px, 92%); margin: 0 auto }
+.block { padding: 56px 0 8px }
+.muted { color: var(--muted) }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; display: flex; gap: 6px; align-items: center }
+.lead { font-size: 18px; color: rgba(255,255,255,.9) }
+.lead.dark { color: var(--muted) }
+.ico { flex: none; vertical-align: -3px }
+
+/* Üst çubuk */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10 }
+.topbar nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 16px }
+.brand { display: flex; gap: 12px; align-items: center; color: var(--ink) }
+.brand:hover { text-decoration: none }
+.brand img { flex: none; filter: drop-shadow(0 2px 6px rgba(142,67,34,.25)) }
+.brand b { font-size: 19px; font-weight: 800; letter-spacing: .22em; white-space: nowrap }
+.links { display: flex; align-items: center; gap: 22px }
+.links a { color: var(--ink); font-weight: 500 }
+.links form { margin: 0 }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; background: var(--surface); color: var(--ink); font-weight: 600; min-height: 0 }
+.pill:hover { background: var(--accent-soft); text-decoration: none }
+
+/* Formlar ve düğmeler */
+label { display: block; flex: 1 1 120px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em }
+input, select { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-width: 0 }
+input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent) }
+input[readonly] { background: var(--bg) }
+button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; border-radius: 10px; padding: 11px 20px; border: 1px solid transparent; cursor: pointer; min-height: 44px; white-space: nowrap }
+.btn:hover { text-decoration: none }
+.primary { background: var(--accent); color: #fff }
+.primary:hover { background: var(--accent-dark) }
+.ghost { background: var(--surface); color: var(--ink); border-color: var(--line) }
+.ghost:hover { background: var(--accent-soft) }
+.danger { background: var(--off); color: #fff }
+.sm { min-height: 34px; padding: 6px 12px; font-size: 13px }
+.wide { width: 100% }
+button:disabled { opacity: .6; cursor: wait }
+.row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 14px }
+/* Bildirimler (uyarı / başarı): sayfanın üstünde sabit durur, sayfa değişmez */
+.toasts { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 50; display: grid; gap: 10px; width: min(560px, 92%) }
+.toast { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 18px; border-radius: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(33,26,22,.18); animation: toast-in .35s ease-out; transition: opacity .4s, transform .4s }
+.toast span { flex: 1 }
+.toast.error { background: #fff; color: var(--off); border: 1px solid #efcaca; border-left: 5px solid var(--off) }
+.toast.ok { background: #fff; color: var(--ok); border: 1px solid #c9e3d4; border-left: 5px solid var(--ok) }
+.toast button { min-height: 0; padding: 2px 8px; background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1 }
+.toast button:hover { color: var(--ink) }
+.toast.hide { opacity: 0; transform: translateY(-8px); pointer-events: none }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-12px) } to { opacity: 1; transform: none } }
+
+/* Ana sayfa: kapak */
+.hero { position: relative; background-size: cover; background-position: center 40%; color: #fff; min-height: 640px; display: flex; align-items: flex-end }
+/* Fotoğrafın alt kenarı zemine yumuşakça karışır (sert çizgi yerine) */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(247,243,239,0) 0%, rgba(247,243,239,.55) 55%, var(--bg) 100%) }
+.hero-inner { position: relative; z-index: 1; padding: 120px 0 96px }
+.hero .eyebrow { color: #ffd9c2 }
+.hero h1 { font-size: clamp(36px, 5.4vw, 64px); max-width: 780px; text-shadow: 0 2px 20px rgba(0,0,0,.25) }
+.search { margin-top: 28px; background: var(--surface); border-radius: var(--radius); padding: 16px; display: flex; gap: 12px; align-items: end; flex-wrap: wrap; box-shadow: 0 20px 50px rgba(0,0,0,.25) }
+.search label { flex: 1 1 150px }
+.search button { flex: 0 0 auto; padding: 11px 28px }
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: -1px; transform: translateY(-28px) }
+.perks div { background: var(--surface); padding: 18px 22px }
+.perks b { display: block; font: 600 20px var(--serif); color: var(--accent) }
+.perks span { color: var(--muted); font-size: 14px }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px }
+.section-head .row { margin: 0 }
+
+/* Oda kartları */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px }
+.room-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s }
+.room-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(33,26,22,.12) }
+.room-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--accent-soft) }
+.room-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
+.room-card:hover .room-photo img { transform: scale(1.05) }
+.badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,.94); color: var(--ink); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px }
+.photo-empty { display: grid; place-items: center; height: 100%; font: 700 48px var(--serif); color: var(--accent) }
+.room-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1 }
+.room-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+.room-head h3 { margin: 0 }
+.room-head span { font-size: 13px; white-space: nowrap }
+.chips { list-style: none; padding: 0; margin: 6px 0 14px; display: flex; gap: 6px; flex-wrap: wrap }
+.chips li { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 13px; display: flex; gap: 5px; align-items: center }
+.chips .ico { width: 14px; height: 14px }
+.room-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px }
+.price { font: 600 22px var(--serif) }
+.total { font-size: 13px; color: var(--ok); margin-top: 2px }
+.empty { grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 40px; text-align: center; color: var(--muted) }
+
+/* Otel tanıtımı ve sorgulama */
+.about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center }
+.about img { border-radius: var(--radius); aspect-ratio: 3 / 2; object-fit: cover; width: 100% }
+.ticks { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px }
+.ticks li { display: flex; gap: 10px; align-items: flex-start }
+.ticks .ico { color: var(--ok); margin-top: 3px }
+.ticks.grid2 { grid-template-columns: 1fr 1fr }
+.lookup { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 56px }
+.lookup .row { margin: 0 }
+
+/* Oda sayfası */
+.crumbs { color: var(--muted); font-size: 14px; margin-bottom: 18px }
+.room-title { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px }
+.price-tag b { font: 600 32px var(--serif) }
+.price-tag span { color: var(--muted); margin-left: 6px }
+.gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 230px 230px; gap: 12px; border-radius: var(--radius); overflow: hidden }
+.shot { padding: 0; border: 0; border-radius: 0; background: var(--accent-soft); min-height: 0; overflow: hidden }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s }
+.shot:not(.main):hover img { transform: scale(1.06) }
+.shot.main { grid-row: span 2; cursor: default }
+.room-layout { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: start; margin: 36px 0 56px }
+.facts { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.facts li { background: var(--bg); border-radius: 12px; padding: 10px 14px }
+.facts span { display: block; color: var(--muted); font-size: 12px }
+.book-card { position: sticky; top: 90px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow) }
+.book-card h3 { margin-top: 0 }
+.book-card .row { margin-bottom: 10px }
+.book-card label { flex: 1 1 100px }
+.estimate { margin: 14px 0 0; padding: 12px 14px; background: var(--accent-soft); border-radius: 10px; text-align: center }
+#mic { margin: 2px 0 6px }
+#status { display: block; font-size: 12px; color: var(--muted); margin-bottom: 14px }
+
+/* Konum */
+.location { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 56px; box-shadow: var(--shadow) }
+.distances { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 0 }
+.distances li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.distances span { color: var(--muted) }
+.address { font-weight: 600; margin: 4px 0 16px }
+.map { position: relative; min-height: 380px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line) }
+.map { display: block; aspect-ratio: 11 / 7; min-height: 0; align-self: center }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s }
+.map:hover img { transform: scale(1.04) }
+.map:hover .map-link { background: var(--accent); color: #fff }
+.map-link { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; align-items: center; transition: background .2s, color .2s; background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow) }
+
+/* Özet ve kayıt */
+.summary { display: grid; grid-template-columns: 1fr 1.2fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 56px }
+.summary-photo { background: var(--accent-soft) center / cover; min-height: 420px }
+.summary-body { padding: 36px }
+.code { letter-spacing: .04em }
+.bill { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; margin: 18px 0 }
+.bill b { font: 600 28px var(--serif); color: var(--accent) }
+.actions { display: flex; gap: 10px; flex-wrap: wrap }
+.status { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px }
+.status.ok { background: var(--ok-soft); color: var(--ok) }
+.status.off { background: var(--off-soft); color: var(--off) }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin-bottom: 24px }
+.narrow { max-width: 460px; margin: 20px auto 80px }
+
+/* Yönetim */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px }
+.stat span { color: var(--muted); font-size: 13px }
+.stat b { display: block; font: 600 30px var(--serif); color: var(--accent) }
+.stat small { color: var(--muted) }
+.room-status { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px }
+.tile { border-radius: 12px; padding: 14px; border: 1px solid var(--line) }
+.tile b { font: 600 24px var(--serif); display: block }
+.tile span { display: block; font-size: 14px }
+.tile small { color: var(--muted) }
+.tile.busy { background: var(--off-soft); border-color: #efcaca }
+.tile.free { background: var(--ok-soft); border-color: #c9e3d4 }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start }
+.room-row { padding-bottom: 12px; border-bottom: 1px solid var(--line) }
+.room-row label { flex: 1 1 80px }
+.scroll { overflow: auto }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: left }
+th, td { padding: 11px 10px; border-bottom: 1px solid var(--line) }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em }
+td form { display: inline }
+.nowrap { white-space: nowrap }
+
+/* Alt bilgi */
+footer { background: #1d1612; color: #d9cbc0; margin-top: 24px }
+.foot { padding: 32px 0; display: grid; grid-template-columns: 1fr 2fr; gap: 32px; font-size: 13px }
+.foot b { color: #fff; letter-spacing: .1em }
+.foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px }
+.foot-brand b { font-size: 15px; font-weight: 800; letter-spacing: .22em }
+.foot a { color: #f0b694 }
+.foot summary { cursor: pointer; color: #fff; font-weight: 600 }
+.foot ul { padding-left: 18px; margin: 10px 0 0; max-height: 220px; overflow: auto }
+.foot .staff { display: inline-block; margin-top: 4px; border: 1px solid #4a3a30; border-radius: 999px; padding: 6px 14px; color: #d9cbc0; font-weight: 600 }
+.foot .staff:hover { background: #2c221c; color: #fff; text-decoration: none }
+
+@media (max-width: 900px) {
+  .links a:not(.pill) { display: none }
+  .perks, .stats { grid-template-columns: 1fr 1fr }
+  .about, .lookup, .room-layout, .summary, .two, .foot, .location { grid-template-columns: 1fr }
+  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 140px }
+  .shot.main { grid-column: span 2; grid-row: auto }
+  .book-card { position: static }
+  .hero { min-height: 520px }
+}

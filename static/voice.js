@@ -1,15 +1,6 @@
 const mic = document.querySelector('#mic');
 const status_line = document.querySelector('#status');
-const fields = mic.form.elements;
-document.querySelectorAll('.choose').forEach(button => {
-    button.onclick = () => {
-        fields.number.value = button.dataset.room;
-        for (const key of ['start', 'end', 'guests']) {
-            fields[key].value = document.querySelector('[name="'+key+'"]').value;
-        }
-        fields.first.focus();
-    };
-});
+const fields = mic ? mic.form.elements : null;
 function finish(message) {
     status_line.textContent = message;
     mic.disabled = false;
@@ -30,7 +21,7 @@ function browser_voice() {
     listener.onend = () => { if (mic.disabled) finish('Ses algılanmadı.'); };
     listener.start();
 }
-mic.onclick = async () => {
+if (mic) mic.onclick = async () => {
     mic.disabled = true;
     status_line.textContent = 'Adınızı ve soyadınızı söyleyin…';
     let stream;

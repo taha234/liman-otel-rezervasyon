@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block content %}
+<div class="wrap block">
+  <div class="section-head">
+    <div><p class="eyebrow">Yönetim</p><h1>Otel paneli</h1></div>
+    <form class="row">{{ ui.field('date', 'Doluluk tarihi', selected, 'date') }}<button class="ghost">Göster</button></form>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Doluluk</span><b>%{{stats.occupancy}}</b><small>{{stats.full}} dolu / {{stats.free}} boş</small></div>
+    <div class="stat"><span>Aktif rezervasyon</span><b>{{stats.active}}</b><small>{{stats.cancelled}} iptal · {{stats.count}} toplam</small></div>
+    <div class="stat"><span>Müşteri</span><b>{{stats.customers}}</b><small>aktif kayıtlara göre</small></div>
+    <div class="stat"><span>Toplam gelir</span><b>{{stats.revenue|tl}}</b><small>iptaller hariç</small></div>
+  </div>
+
+  <section class="card">
+    <h2>{{selected|tarih}} itibarıyla odalar</h2>
+    <div class="room-status">
+      {% for r in rooms %}{% set guest = stats.present.get(r.number) %}
+      <div class="tile {{'busy' if guest else 'free'}}"><b>{{r.number}}</b><span>{{info(r).name}}</span>
+        <small>{{guest or 'Boş'}}</small></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>Rezervasyonlar ve müşteriler</h2>
+      <form class="row"><label>Ad, telefon, oda veya kod<input name="q" value="{{query}}"></label><button class="ghost">Ara</button>
+        <a class="btn primary" href="/admin#form">Yeni kayıt</a></form>
+    </div>
+    <div class="scroll"><table>
+      <tr>{% for t in ['Kod','Müşteri','Telefon','Oda','Giriş','Çıkış','Kişi','Tutar','Durum',''] %}<th>{{t}}</th>{% endfor %}</tr>
+      {% for b in bookings %}<tr>
+        <td><b>{{b.code}}</b></td><td>{{b.customer.name}}</td><td>{{b.customer.phone}}</td><td>{{b.number}}</td>
+        <td>{{b.start|tarih}}</td><td>{{b.end|tarih}}</td><td>{{b.guests}}</td><td>{{b.total|tl}}</td>
+        <td><span class="status {{'ok' if b.status == active else 'off'}}">{{b.status}}</span></td>
+        <td class="nowrap"><form action="/query" method="post">{{ ui.csrf() }}<input type="hidden" name="code" value="{{b.code}}"><button class="ghost sm">Ayrıntı</button></form>
+          {% if b.status == active %}<a class="btn ghost sm" href="?edit={{b.code}}#form">Düzenle</a>{% endif %}</td>
+      </tr>{% else %}<tr><td colspan="10" class="muted">Kayıt bulunamadı.</td></tr>{% endfor %}
+    </table></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <p class="eyebrow">{{'Kaydı düzenle' if values.code else 'Yeni rezervasyon'}}</p>
+      <h2>{{values.code or 'Misafir bilgileri'}}</h2>
+      {{ ui.editor(values) }}
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">Envanter</p><h2>Oda yönetimi</h2>
+      {% for r in [none] + rooms %}
+      <form class="row room-row" action="/admin/room" method="post">{{ ui.csrf() }}
+        <label>Oda no<input required name="number" value="{{r.number}}" {{'readonly' if r}}></label>
+        {{ ui.kinds(r.kind) }}{{ ui.field('capacity', 'Kapasite', r.capacity) }}{{ ui.field('price', 'Gecelik', r.price) }}
+        {% if r %}<button class="ghost sm" name="action" value="update">Kaydet</button>
+          <button class="danger sm" name="action" value="delete" onclick="return confirm('Oda silinsin mi?')">Sil</button>
+        {% else %}<button class="primary sm" name="action" value="add">Ekle</button>{% endif %}
+      </form>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

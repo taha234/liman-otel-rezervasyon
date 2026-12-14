@@ -14,3 +14,6 @@ __pycache__/
 # Teslim paketi ve ders dokümanı (depoya dahil edilmez)
 MINI_OTEL_TESLIM.zip
 Python Proje 2026_2027.pdf
+
+# Kullanicinin tema tercihi (yerel)
+data/tema.txt

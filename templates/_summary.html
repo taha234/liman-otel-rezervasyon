@@ -1,0 +1,39 @@
+{# Önizleme (onay öncesi) ve kayıt ayrıntısı aynı kartı kullanır #}
+{% set info_room = info(item) %}
+<div class="wrap block">
+  <div class="summary">
+    <div class="summary-photo" style="background-image:url('{{ (info_room.images or [''])[0] }}')"></div>
+    <div class="summary-body">
+      {% if view == 'preview' %}
+        <p class="eyebrow">Son adım</p><h1>Bilgilerinizi kontrol edin</h1>
+      {% else %}
+        <p class="eyebrow">Rezervasyon kodu</p><h1 class="code">{{item.code}}</h1>
+        <span class="status {{'ok' if item.status == active else 'off'}}">{{item.status}}</span>
+      {% endif %}
+
+      <ul class="facts">
+        <li><span>Misafir</span><b>{{item.customer.name}}</b></li>
+        <li><span>Telefon</span><b>{{item.customer.phone}}</b></li>
+        <li><span>Oda</span><b>{{info_room.name}} · {{item.number}}</b></li>
+        <li><span>Tip / kişi</span><b>{{item.kind}} · {{item.guests}} kişi</b></li>
+        <li><span>Giriş</span><b>{{item.start|tarih}}</b></li>
+        <li><span>Çıkış</span><b>{{item.end|tarih}}</b></li>
+      </ul>
+      <div class="bill"><span>{{item.nights}} gece × {{item.price|tl}}</span><b>{{item.total|tl}}</b></div>
+
+      {% if view == 'preview' %}
+        <form method="post" class="actions">{{ ui.csrf() }}
+          {% for k, v in data.items() %}<input type="hidden" name="{{k}}" value="{{v}}">{% endfor %}
+          <input type="hidden" name="code" value="{{code or ''}}">
+          <button class="primary" name="expected" value="{{item.price}}">Onayla ve rezerve et</button>
+          <button type="button" class="ghost" onclick="history.back()">Geri dön</button>
+        </form>
+      {% elif item.status == active %}
+        <form action="/cancel" method="post" class="actions">{{ ui.csrf() }}
+          <a class="btn ghost" href="/">Ana sayfaya dön</a>
+          <button class="danger" name="code" value="{{item.code}}" onclick="return confirm('Rezervasyon iptal edilsin mi?')">Rezervasyonu iptal et</button>
+        </form>
+      {% else %}<div class="actions"><a class="btn ghost" href="/">Ana sayfaya dön</a></div>{% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block content %}
+<div class="wrap block">
+  <section class="card narrow">
+    <p class="eyebrow">Personel</p><h1>Yönetici girişi</h1>
+    <form method="post">{{ ui.csrf() }}
+      {{ ui.field('username', 'Kullanıcı adı', values.username) }}
+      {{ ui.field('password', 'Şifre', '', 'password') }}
+      <button class="primary wide">Giriş yap</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

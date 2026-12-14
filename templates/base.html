@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Liman Hotel · Kapadokya{% endblock %}</title>
+<link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+{% import "_macros.html" as ui with context %}
+<body class="{% block body_class %}{% endblock %}">
+<header class="topbar">
+  <nav class="wrap">
+    <a href="/" class="brand"><img src="/static/img/logo.svg" alt="" width="46" height="46"><b>LİMAN HOTEL</b></a>
+    <div class="links">
+      <a href="/#odalar">Odalar</a>
+      <a href="/#otel">Otel</a>
+      <a href="/#sorgula">Rezervasyonum</a>
+      {% if session.admin %}
+        <a href="/admin">Yönetim</a>
+        <form method="post" action="/logout">{{ ui.csrf() }}<button class="pill">Çıkış</button></form>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+
+{# Uyarılar ayrı sayfa açmadan, bulunulan sayfanın üstünde bildirim olarak çıkar #}
+<div class="toasts" aria-live="assertive">
+{% for kind, msg in get_flashed_messages(with_categories=true) %}
+  <div class="toast {{'error' if kind == 'error' else 'ok'}}" role="alert">
+    {{ ui.icon('alert' if kind == 'error' else 'check') }}<span>{{msg}}</span>
+    <button type="button" aria-label="Kapat" onclick="this.parentElement.remove()">×</button>
+  </div>
+{% endfor %}
+</div>
+<script>
+// Bildirimler 6 sn sonra kendiliğinden kaybolur
+setTimeout(() => document.querySelectorAll('.toast').forEach(t => t.classList.add('hide')), 6000);
+</script>
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="foot-brand"><img src="/static/img/logo.svg" alt="" width="34" height="34"><b>LİMAN HOTEL</b></span><p>Göreme, Nevşehir · Python Programlama dersi projesi</p>
+      {% if not session.admin %}<a href="/login" class="staff">Personel girişi</a>{% endif %}</div>
+    <details><summary>Görsel kaynakları</summary>
+      <ul>{% for c in credits %}<li>{{c.file}}: <a href="{{c.source}}" target="_blank" rel="noopener">{{c.title}}</a>, {{c.creator}} · <a href="{{c.license_url}}" target="_blank" rel="noopener">{{c.license}}</a></li>{% endfor %}</ul>
+    </details>
+  </div>
+</footer>
+</body>
+</html>

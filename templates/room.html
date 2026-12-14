@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% set d = info(room) %}
+{% block title %}{{d.name}} · Liman Hotel{% endblock %}
+{% block content %}
+<div class="wrap block">
+  <p class="crumbs"><a href="/">Ana sayfa</a> / <a href="/#odalar">Odalar</a> / {{d.name}}</p>
+  <div class="room-title">
+    <div><h1>{{d.name}}</h1><p class="muted">{{room.kind}} · Oda {{room.number}} · {{room.capacity}} kişiye kadar</p></div>
+    <div class="price-tag"><b>{{room.price|tl}}</b><span>/ gece</span></div>
+  </div>
+
+  {# Galeri: 1 büyük + 2 küçük görsel. Küçüğe tıklanınca büyükle yer değiştirir. #}
+  <div class="gallery">
+    {% for src in d.images %}
+      <button type="button" class="shot {{'main' if loop.first}}" data-src="{{src}}"><img src="{{src}}" alt="{{d.name}} görsel {{loop.index}}"></button>
+    {% else %}<div class="shot main photo-empty">{{room.number}}</div>{% endfor %}
+  </div>
+
+  <div class="room-layout">
+    <div>
+      <h2>Oda hakkında</h2>
+      <p class="lead dark">{{d.description}}</p>
+      <h3>Olanaklar</h3>
+      <ul class="ticks grid2">{% for f in d.features %}<li>{{ ui.icon('check') }} {{f}}</li>{% endfor %}</ul>
+      <h3>Konaklama kuralları</h3>
+      <ul class="facts">
+        <li><span>Giriş</span><b>14:00'ten itibaren</b></li>
+        <li><span>Çıkış</span><b>12:00'ye kadar</b></li>
+        <li><span>Kapasite</span><b>{{room.capacity}} kişi</b></li>
+        <li><span>İptal</span><b>Kodla, ücretsiz</b></li>
+      </ul>
+    </div>
+
+    <aside class="book-card" data-price="{{room.price}}">
+      <p class="eyebrow">Rezervasyon</p>
+      <h3>Tarihlerinizi seçin</h3>
+      {{ ui.editor(values, fixed_room=True) }}
+      <p class="estimate" id="estimate"></p>
+    </aside>
+  </div>
+
+  {# Konum: önceden hazırlanmış harita görseli (internet gerekmez); tıklayınca Google Haritalar açılır #}
+  {% set lat, lon = 38.6418, 34.8302 %}
+  <section class="location" id="konum">
+    <div class="location-info">
+      <p class="eyebrow">{{ ui.icon('pin') }} Konum</p>
+      <h2>Göreme'nin kalbinde</h2>
+      <p class="muted">Liman Hotel, Göreme köy merkezine yürüme mesafesinde, peri bacalarıyla çevrili sakin bir sokakta.</p>
+      <ul class="distances">
+        <li><span>Göreme merkez</span><b>300 m</b></li>
+        <li><span>Göreme Açık Hava Müzesi</span><b>1,5 km</b></li>
+        <li><span>Uçhisar Kalesi</span><b>6 km</b></li>
+        <li><span>Nevşehir Kapadokya Havalimanı</span><b>40 km</b></li>
+        <li><span>Kayseri Erkilet Havalimanı</span><b>75 km</b></li>
+      </ul>
+      <p class="address">Göreme, Nevşehir Merkez · Nevşehir</p>
+      <a class="btn ghost" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/dir/?api=1&destination={{lat}},{{lon}}">Yol tarifi al {{ ui.icon('arrow') }}</a>
+    </div>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps?q={{lat}},{{lon}}"
+       title="Google Haritalar'da aç">
+      <img src="/static/img/harita.jpg" alt="Liman Hotel'in Göreme'deki konumu" loading="lazy">
+      <span class="map-link">{{ ui.icon('pin') }} Google Haritalar'da aç</span>
+    </a>
+  </section>
+</div>
+
+<script>
+// Galeri: küçük görsele tıklayınca büyük görselle yer değiştir
+document.querySelectorAll('.shot:not(.main)').forEach(shot => shot.onclick = () => {
+  const main = document.querySelector('.shot.main img'), img = shot.querySelector('img');
+  [main.src, img.src] = [img.src, main.src];
+});
+// Canlı tahmini tutar: gece sayısı × gecelik fiyat (kesin tutar sunucuda hesaplanır)
+const card = document.querySelector('.book-card'), out = document.querySelector('#estimate');
+function estimate() {
+  const f = card.querySelector('form').elements;
+  const nights = Math.round((new Date(f.end.value) - new Date(f.start.value)) / 864e5);
+  out.innerHTML = nights > 0
+    ? `${nights} gece × ${(+card.dataset.price).toLocaleString('tr-TR')} TL = <b>${(nights * card.dataset.price).toLocaleString('tr-TR')} TL</b>`
+    : 'Çıkış tarihi girişten sonra olmalı.';
+}
+card.addEventListener('input', estimate); estimate();
+</script>
+{% endblock %}

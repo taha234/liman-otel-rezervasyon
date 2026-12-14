@@ -10,10 +10,15 @@
 ![Tkinter](https://img.shields.io/badge/Masaüstü-Tkinter%20%2B%20ttkbootstrap-1abc9c)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
 
-<img src="assets/screenshots/home.png" alt="Liman ana ekran" width="720">
+<img src="assets/screenshots/calendar.png" alt="Liman doluluk takvimi" width="720">
 
-*Python Programlama dersi projesi · Aralık 2026*
-**Taha Demir · Halil Şahin · Omar Huseynzade**
+*Python Programlama dersi projesi · Aralık 2026 · Grup 3*
+
+| Ad Soyad | Öğrenci numarası |
+|---|---|
+| Taha Demir | 171425018 |
+| Halil Şahin | 170425002 |
+| Omar Huseynzade | 170425906 |
 
 </div>
 
@@ -47,8 +52,8 @@ Bir oda farklı tarihlerde farklı müşterilere verilebilir. Bu yüzden Liman, 
 <tr>
 <td width="50%" valign="top">
 
-### 👤 Müşteri paneli
-- Odaları numara, tip, kapasite ve fiyatla listeleme
+### 👤 Müşteri (web sitesi)
+- Fotoğraflı oda sayfaları: numara, tip, kapasite ve fiyat
 - Tarih + kişi sayısı + oda tipine göre uygunluk arama
 - Ad, soyad ve telefon doğrulamalı rezervasyon
 - `REZ-2026-0001` biçiminde tekil rezervasyon kodu
@@ -58,13 +63,16 @@ Bir oda farklı tarihlerde farklı müşterilere verilebilir. Bu yüzden Liman, 
 </td>
 <td width="50%" valign="top">
 
-### 🔐 Yönetici paneli
-- Parola korumalı ayrı giriş
+### 🔐 Yönetici paneli (masaüstü)
+- Program doğrudan parola korumalı personel girişiyle açılır
+- 📅 Doluluk takvimi: 5 oda × 14 gece, tıklayınca rezervasyon açılır
+- Günlük özet ve resepsiyon listesi (o gün girenler / çıkanlar)
+- Rezervasyon listeleme, durum filtresi, ekleme, düzenleme, iptal
+- Telefon numarasına göre gruplanmış müşteri listesi ve harcamalar
+- 📊 Aylık ve oda tipine göre gelir grafikleri
+- Sıralanabilir tablolar ve 📥 Excel'e (CSV) aktarma
 - Oda ekleme, düzenleme, silme (aktif kayıt koruması)
-- Rezervasyon listeleme, ekleme, düzenleme, iptal
-- Kod, ad, telefon veya oda ile müşteri arama
-- Seçilen gün için doluluk ve konaklayanlar
-- Gelir ve doluluk göstergeleri
+- Açık / koyu tema
 
 </td>
 </tr>
@@ -74,20 +82,24 @@ Bir oda farklı tarihlerde farklı müşterilere verilebilir. Bu yüzden Liman, 
 
 <table>
 <tr>
-<td align="center"><img src="assets/screenshots/customer.png" alt="Müşteri paneli"><br><b>Müşteri paneli</b></td>
+<td align="center"><img src="assets/screenshots/home.png" alt="Genel bakış"><br><b>Genel bakış</b></td>
+<td align="center"><img src="assets/screenshots/daily.png" alt="Günlük özet"><br><b>Günlük özet ve resepsiyon listesi</b></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/screenshots/booking.png" alt="Yeni rezervasyon"><br><b>Yeni rezervasyon</b></td>
 <td align="center"><img src="assets/screenshots/confirmation.png" alt="Rezervasyon onayı"><br><b>Rezervasyon onayı</b></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/screenshots/dashboard.png" alt="Yönetici paneli"><br><b>Yönetici paneli</b></td>
 <td align="center"><img src="assets/screenshots/rooms.png" alt="Oda yönetimi"><br><b>Oda yönetimi</b></td>
+<td align="center"><img src="assets/screenshots/login.png" alt="Personel girişi"><br><b>Personel girişi</b></td>
 </tr>
 <tr>
 <td align="center"><img src="assets/screenshots/bookings.png" alt="Rezervasyonlar"><br><b>Rezervasyonlar</b></td>
-<td align="center"><img src="assets/screenshots/revenue.png" alt="Gelir"><br><b>Gelir ve doluluk</b></td>
+<td align="center"><img src="assets/screenshots/revenue.png" alt="Gelir"><br><b>Gelir grafikleri</b></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/screenshots/customers.png" alt="Müşteriler"><br><b>Müşteri arama</b></td>
-<td align="center"><img src="assets/screenshots/login.png" alt="Yönetici girişi"><br><b>Yönetici girişi</b></td>
+<td align="center"><img src="assets/screenshots/customers.png" alt="Müşteriler"><br><b>Müşteri listesi</b></td>
+<td align="center"><img src="assets/screenshots/calendar.png" alt="Doluluk takvimi"><br><b>Doluluk takvimi</b></td>
 </tr>
 </table>
 
@@ -95,11 +107,12 @@ Bir oda farklı tarihlerde farklı müşterilere verilebilir. Bu yüzden Liman, 
 <summary><b>🌐 Web arayüzü</b></summary>
 <br>
 <img src="assets/screenshots/web.png" alt="Web arayüzü" width="720">
+<img src="assets/screenshots/web_room.png" alt="Oda sayfası" width="720">
 </details>
 
 ## 🧱 Mimari
 
-Masaüstü ve web arayüzü aynı iş katmanını paylaşır; kurallar tek bir yerde uygulanır.
+Müşteriler web sitesini, otel personeli masaüstü yönetici panelini kullanır. İki arayüz aynı iş katmanını paylaşır; kurallar tek bir yerde uygulanır.
 
 ```mermaid
 flowchart LR
@@ -144,7 +157,7 @@ python main.py
 
 | | |
 |---|---|
-| 🔑 Yerel yönetici hesabı | `admin` / `admin123` |
+| 🔑 Yerel yönetici hesabı | `admin` / `admin` |
 | 📅 Örnek tarih | `2026-12-13` |
 | 🔎 Örnek sorgu kodu | `REZ-2026-0001` |
 
@@ -185,7 +198,7 @@ Proje kökü doğrudan Vercel'e bağlanabilir; `api/index.py` Flask giriş nokta
 python -m unittest -v
 ```
 
-13 birim testi tarih çakışması, ücret ve kapasite hesabı, giriş doğrulama, kalıcılık, oda ve rezervasyon güncelleme, iptal, eş zamanlı rezervasyon, yönetici girişi, web arayüzü ve ses servisini kapsar. Testler her push'ta GitHub Actions ile Python 3.10 ve 3.12 üzerinde çalışır.
+15 birim testi tarih çakışması, ücret ve kapasite hesabı, giriş doğrulama, kalıcılık, oda ve rezervasyon güncelleme, iptal, raporlar (takvim, müşteri listesi, gelir), eş zamanlı rezervasyon, yönetici girişi, web arayüzü ve ses servisini kapsar. Testler her push'ta GitHub Actions ile Python 3.10 ve 3.12 üzerinde çalışır.
 
 ## 📁 Proje yapısı
 
@@ -220,5 +233,5 @@ python -m unittest -v
 ---
 
 <div align="center">
-<sub>⚓ Liman · Taha Demir · Halil Şahin · Omar Huseynzade · 2026</sub>
+<sub>⚓ Liman · Grup 3 · Taha Demir (171425018) · Halil Şahin (170425002) · Omar Huseynzade (170425906) · 2026</sub>
 </div>

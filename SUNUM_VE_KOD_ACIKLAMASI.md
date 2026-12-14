@@ -20,7 +20,7 @@ Boş bir tarih aralığında 201 numaralı odayı iki kişi için beş gece seç
 
 “Seçili tarihin doluluğu ile tüm rezervasyonların geliri farklı sorulara yanıt veriyor. İptal geçmişi saklanırken oda yeniden kullanılabiliyor.”
 
-Önce hatalı şifreyle dene, ardından yerel admin / admin123 ile gir. Konaklamanın ilk gününü seç, müşteri adına göre ara. İptalden sonra doluluk ve gelir değişimini göster. Tarayıcıda ses düğmesini ve anahtarsız çalışma koşullarını açıkla. Test sonuçlarını göstererek bitir.
+Önce hatalı şifreyle dene, ardından yerel admin / admin ile gir. Konaklamanın ilk gününü seç, müşteri adına göre ara. İptalden sonra doluluk ve gelir değişimini göster. Tarayıcıda ses düğmesini ve anahtarsız çalışma koşullarını açıkla. Test sonuçlarını göstererek bitir.
 
 ## 2. Kod okuma yöntemi
 
@@ -326,7 +326,7 @@ Her kaynak satırının solunda gerçek dosya numarası bulunur. Açıklama heme
 
 ```text
   12 │ def authenticate(username, password):
-  13 │     expected = os.getenv("ADMIN_PASSWORD") or ("" if os.getenv("VERCEL") else "admin123")
+  13 │     expected = os.getenv("ADMIN_PASSWORD") or ("" if os.getenv("VERCEL") else "admin")
   14 │     return username == "admin" and bool(expected) and password == expected
 ```
 

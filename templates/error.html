@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap block">
+  <section class="card narrow">
+    <p class="eyebrow">Uyarı</p><h1>İşlem yapılamadı</h1>
+    <p class="lead dark">{{message}}</p>
+    <button class="primary" onclick="history.back()">Geri dön</button>
+  </section>
+</div>
+{% endblock %}
